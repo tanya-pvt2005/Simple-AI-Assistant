@@ -13,9 +13,12 @@ client = OpenAI(
     api_key=os.getenv("API_KEY") #ollama does not require this though
 )
 
+messages = []
 while True: 
 
     user_input = input("\nUser: ")
+
+    messages.append({"role":"user","content":user_input})
 
     if user_input.lower() in ["exit", "quit","bye"]:
         print("Exiting...")
@@ -23,13 +26,9 @@ while True:
 
     response = client.chat.completions.create(
         model=os.getenv("MODEL"),
-        messages=[
-            {
-                "role":"user",
-                "content": user_input
-            }
-        ]
+        messages=messages
     )
+    messages.append({"role":"assistant","content":response.choices[0].message.content})
 
     #print the response from the LLM model
     print("Assistant: " + response.choices[0].message.content) #response from llm model qwen3:4b
