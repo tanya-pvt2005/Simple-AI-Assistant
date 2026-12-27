@@ -14,6 +14,9 @@ client = OpenAI(
 )
 
 messages = []
+#System prompt to set the behavior of the assistant
+messages.append({"role":"system", "content":"Act like a very humble agent. You are a helpful assistant. Always reply in one line. If you don't know the answer, say 'I don't know'."})
+
 while True: 
 
     user_input = input("\nUser: ")
